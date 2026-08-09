@@ -5,7 +5,7 @@
 Build the authentication primitives that teams normally import - JWT, password hashing,
 TOTP, OAuth+PKCE - from the standard library only, so the security properties are visible
 rather than assumed. Correctness here is checkable, not a matter of taste: the TOTP and HOTP
-implementations are tested against the **official RFC 4226 and RFC 6238 test vectors**.
+implementations are tested against the official RFC 4226 and RFC 6238 test vectors.
 
 ## Threat model
 
@@ -28,7 +28,7 @@ What an attacker is assumed to be able to do, and what stops them.
 | Phishing a session after reset | A password reset revokes every session | `services/auth.ts` |
 | Shared-proxy caching of tokens | `Cache-Control: no-store` on every auth response | `http/server.ts` |
 
-### What is explicitly **not** mitigated
+### What is explicitly not mitigated
 
 - **A compromised host.** Anything that can read process memory sees plaintext passwords
   during verification and secrets in the JWT signing key. No user-space design fixes this.
@@ -51,7 +51,7 @@ The problem: access tokens are stateless, so they cannot be revoked - hence they
 lived (15 min) and a long-lived refresh token exists to mint new ones. But that makes the
 refresh token the crown jewel. If it's stolen, the attacker has an indefinite session.
 
-The solution is to make **theft detectable**:
+The solution is to make theft detectable:
 
 ```
 login ──► R1 (family F)
@@ -75,7 +75,7 @@ nothing usable.
 The single most exploited JWT flaw is trusting `header.alg`. Two variants:
 
 1. `{"alg":"none"}` with an empty signature - naive verifiers accept it.
-2. An RS256-verifying server handed an **HS256** token signed with the *public key* as the
+2. An RS256-verifying server handed an HS256 token signed with the *public key* as the
    HMAC secret. The public key isn't secret, so the attacker can sign arbitrary claims.
 
 Both die at the same line: the caller passes the algorithm it *requires*, and a token
@@ -137,14 +137,14 @@ exercise PKCE rather than merely asserting we sent the parameters.
 
 ## What I skipped, and why
 
-- ⬜ **WebAuthn / passkeys** - the correct modern answer to phishing, but a large protocol
+- **WebAuthn / passkeys** - the correct modern answer to phishing, but a large protocol
   (CTAP2, attestation, COSE key parsing) that would dwarf the rest of this project.
-- ⬜ **Full OIDC** (`id_token` validation, discovery, JWKS rotation) - we do OAuth 2.0 as a
+- **Full OIDC** (`id_token` validation, discovery, JWKS rotation) - we do OAuth 2.0 as a
   client; OIDC is a further layer.
-- ⬜ **A real mail transport.** Verification and reset tokens are returned in the API
+- **A real mail transport.** Verification and reset tokens are returned in the API
   response so the flows are demonstrable. A production build sends them by email and returns
   nothing. This is called out in the README as a deliberate demo affordance.
-- ⬜ **Durable storage.** `MemoryStore` implements the `AuthStore` interface; swapping in
+- **Durable storage.** `MemoryStore` implements the `AuthStore` interface; swapping in
   SQLite/Postgres touches nothing else. Storage isn't what this project teaches.
 
 ## What production would add

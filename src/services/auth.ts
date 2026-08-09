@@ -2,7 +2,7 @@
  * The authentication service: registration, login, token issuance, refresh rotation,
  * session management, 2FA, email verification, and password reset.
  *
- * The centerpiece is **refresh token rotation with reuse detection**:
+ * The centerpiece is refresh token rotation with reuse detection:
  *
  *   login ──► issues access(short) + refresh R1, family F
  *   refresh(R1) ──► marks R1 used, issues R2 (same family F)

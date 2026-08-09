@@ -48,28 +48,28 @@ const claims = auth.verifyAccessToken(tokens.accessToken);
 
 ## Feature checklist
 
-- ✅ Registration + login; scrypt KDF, per-user salt, tunable cost, timing-safe comparison
-- ✅ `needsRehash` - silently upgrades hashes when cost parameters rise
-- ✅ **JWT from scratch**: base64url, HS256 + RS256 sign/verify, no jwt library
-- ✅ Claim validation: `exp`, `nbf`, `iat`, `iss`, `aud`, configurable clock tolerance
-- ✅ `alg: none` and algorithm-confusion attacks rejected (tested both directions)
-- ✅ Access (short TTL) + refresh tokens, **rotation with reuse detection and family revocation**
-- ✅ Refresh tokens stored hashed, never in plaintext
-- ✅ Session/device listing and revoke-all
-- ✅ OAuth 2.0 Authorization Code + **PKCE (S256)** as a client, against GitHub
-- ✅ Mock OAuth provider that performs real server-side PKCE verification
-- ✅ `state` validation - single-use, CSRF-safe; expiring flows
-- ✅ Email verification + password reset: single-use, expiring, hashed tokens
-- ✅ Per-IP rate limiting (sliding window) + per-account lockout with exponential backoff
-- ✅ **TOTP 2FA (RFC 6238) from scratch** + single-use recovery codes
-- ✅ Verified against official RFC 4226 / RFC 6238 test vectors
-- ✅ Threat model in [docs/design.md](docs/design.md)
-- ✅ Graceful shutdown, structured logging, env config, `.env.example`
-- ⬜ WebAuthn / passkeys - see design.md (the biggest production upgrade)
-- ⬜ Full OpenID Connect (`id_token`, discovery, JWKS) - OAuth 2.0 client only
-- ⬜ Real mail transport - verification/reset tokens are returned in the API response so the
+- Registration + login; scrypt KDF, per-user salt, tunable cost, timing-safe comparison
+- `needsRehash` - silently upgrades hashes when cost parameters rise
+- **JWT from scratch**: base64url, HS256 + RS256 sign/verify, no jwt library
+- Claim validation: `exp`, `nbf`, `iat`, `iss`, `aud`, configurable clock tolerance
+- `alg: none` and algorithm-confusion attacks rejected (tested both directions)
+- Access (short TTL) + refresh tokens, rotation with reuse detection and family revocation
+- Refresh tokens stored hashed, never in plaintext
+- Session/device listing and revoke-all
+- OAuth 2.0 Authorization Code + PKCE (S256) as a client, against GitHub
+- Mock OAuth provider that performs real server-side PKCE verification
+- `state` validation - single-use, CSRF-safe; expiring flows
+- Email verification + password reset: single-use, expiring, hashed tokens
+- Per-IP rate limiting (sliding window) + per-account lockout with exponential backoff
+- **TOTP 2FA (RFC 6238) from scratch** + single-use recovery codes
+- Verified against official RFC 4226 / RFC 6238 test vectors
+- Threat model in [docs/design.md](docs/design.md)
+- Graceful shutdown, structured logging, env config, `.env.example`
+- WebAuthn / passkeys - see design.md (the biggest production upgrade)
+- Full OpenID Connect (`id_token`, discovery, JWKS) - OAuth 2.0 client only
+- Real mail transport - verification/reset tokens are returned in the API response so the
   flows are demonstrable; production would email them and return nothing
-- ⬜ Durable storage - `MemoryStore` implements the `AuthStore` interface; swap freely
+- Durable storage - `MemoryStore` implements the `AuthStore` interface; swap freely
 
 ## API reference
 
@@ -122,7 +122,7 @@ base64url(header) . base64url(payload) . base64url(signature)
 └──────────── the signing input ─────┘
 ```
 
-Verification re-derives the signing input from the **raw segments** (re-serializing the
+Verification re-derives the signing input from the raw segments (re-serializing the
 decoded JSON would reorder keys and break the signature), and the caller - never
 `header.alg` - chooses the verification algorithm.
 
@@ -168,7 +168,7 @@ offline cracking cost by the same factor.
 ## Known limitations
 
 No WebAuthn, no OIDC, no mail transport, in-memory storage, and per-process rate limiting.
-The full threat model - including **what this explicitly does not protect against**
+The full threat model - including what this explicitly does not protect against
 (compromised host, real-time phishing, XSS in a consuming app, distributed DoS) - is in
 [docs/design.md](docs/design.md).
 

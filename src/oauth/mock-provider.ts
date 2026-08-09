@@ -1,6 +1,6 @@
 /**
  * A mock OAuth provider: a fake `fetch` that implements a real-enough token endpoint and
- * user-info endpoint, including **server-side PKCE verification**. Because it checks the
+ * user-info endpoint, including server-side PKCE verification. Because it checks the
  * code_verifier against the stored challenge, the tests genuinely exercise PKCE rather than
  * just asserting that we sent the right parameters.
  *

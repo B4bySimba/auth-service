@@ -48,14 +48,14 @@ async function main(): Promise<void> {
   const r3 = await service.refresh(r2.refreshToken, DEVICE);
   out(`R2 -> R3       ${r2.refreshToken.slice(0, 12)}... -> ${r3.refreshToken.slice(0, 12)}...`);
 
-  section("5. REUSE DETECTION — replaying R1 revokes the whole family");
+  section("5. REUSE DETECTION - replaying R1 revokes the whole family");
   await service
     .refresh(login.tokens.refreshToken, DEVICE)
     .catch((e: Error) => out(`replay of R1:  ${e.message}`));
   await service
     .refresh(r3.refreshToken, DEVICE)
     .catch((e: Error) => out(`R3 now dead:   ${e.message}`));
-  out("(both the attacker and the victim are logged out — the victim re-authenticates)");
+  out("(both the attacker and the victim are logged out - the victim re-authenticates)");
 
   section("6. Session listing across devices");
   await service.login("ada@example.com", PASSWORD, { userAgent: "iPhone/17", ip: "198.51.100.9" });
@@ -86,7 +86,7 @@ async function main(): Promise<void> {
   const withRecovery = await service.login(
     "ada@example.com", PASSWORD, DEVICE, recoveryCodes[0] as string,
   );
-  out(`recovery code: success (${withRecovery.user.email}) — that code is now consumed`);
+  out(`recovery code: success (${withRecovery.user.email}) - that code is now consumed`);
 
   section("8. Password reset (revokes every session)");
   const resetToken = await service.requestPasswordReset("ada@example.com");
@@ -121,7 +121,7 @@ async function main(): Promise<void> {
     .complete(authCode, state)
     .catch((e: Error) => out(`replayed state: ${e.message}`));
 
-  out("\nDemo complete — no network calls, no API keys, no secrets.\n");
+  out("\nDemo complete - no network calls, no API keys, no secrets.\n");
 }
 
 main().catch((err: unknown) => {

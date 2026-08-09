@@ -123,7 +123,7 @@ test("replaying a used refresh token revokes the whole family", async () => {
   // Attacker replays the very first (already-used) token.
   await assert.rejects(() => service.refresh(tokens.refreshToken, DEVICE), TokenReuseError);
 
-  // The legitimate current token is now dead too — the family was revoked.
+  // The legitimate current token is now dead too - the family was revoked.
   await assert.rejects(() => service.refresh(r3.refreshToken, DEVICE), TokenError);
 });
 

@@ -18,7 +18,7 @@ export abstract class AuthError extends Error {
   }
 }
 
-/** Deliberately identical for "no such user" and "wrong password" — see docs/design.md. */
+/** Deliberately identical for "no such user" and "wrong password" - see docs/design.md. */
 export class InvalidCredentialsError extends AuthError {
   readonly status = 401;
   readonly code = "INVALID_CREDENTIALS";
@@ -37,7 +37,7 @@ export class TokenExpiredError extends AuthError {
   readonly code = "TOKEN_EXPIRED";
 }
 
-/** Raised when a refresh token is replayed — the whole family is revoked. */
+/** Raised when a refresh token is replayed - the whole family is revoked. */
 export class TokenReuseError extends AuthError {
   readonly status = 401;
   readonly code = "TOKEN_REUSE_DETECTED";

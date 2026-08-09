@@ -1,5 +1,5 @@
 /**
- * Environment configuration. Secrets come from the environment only — nothing sensitive is
+ * Environment configuration. Secrets come from the environment only - nothing sensitive is
  * ever committed, and `.env.example` documents the shape without real values.
  *
  * `JWT_SECRET` deliberately refuses to fall back to a default when NODE_ENV=production: a

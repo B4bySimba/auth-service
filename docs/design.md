@@ -1,9 +1,9 @@
-# Design notes — Authentication Service
+# Design notes - Authentication Service
 
 ## Goal
 
-Build the authentication primitives that teams normally import — JWT, password hashing,
-TOTP, OAuth+PKCE — from the standard library only, so the security properties are visible
+Build the authentication primitives that teams normally import - JWT, password hashing,
+TOTP, OAuth+PKCE - from the standard library only, so the security properties are visible
 rather than assumed. Correctness here is checkable, not a matter of taste: the TOTP and HOTP
 implementations are tested against the **official RFC 4226 and RFC 6238 test vectors**.
 
@@ -14,7 +14,7 @@ What an attacker is assumed to be able to do, and what stops them.
 | Threat | Mitigation | Where |
 |---|---|---|
 | Offline cracking after a DB dump | scrypt (memory-hard), per-user 16-byte salt, tunable cost, `needsRehash` upgrade path | `crypto/password.ts` |
-| Rainbow tables | Per-user random salt — identical passwords hash differently | `crypto/password.ts` |
+| Rainbow tables | Per-user random salt - identical passwords hash differently | `crypto/password.ts` |
 | Token forgery | HMAC/RSA signature over the encoded header+payload; verification re-derives the signing input from raw segments | `crypto/jwt.ts` |
 | **`alg: none` / algorithm confusion** | The caller declares the expected algorithm; `header.alg` is never used to *select* the verifier | `crypto/jwt.ts` |
 | Timing side channels | `timingSafeEqual` for HMACs, TOTP codes, and token digests; login always runs a KDF even for unknown users | throughout |
@@ -23,7 +23,7 @@ What an attacker is assumed to be able to do, and what stops them.
 | Stolen DB tokens | Refresh/reset/verification tokens stored as SHA-256 hashes; the plaintext exists only in transit | `crypto/tokens.ts` |
 | Credential stuffing | Per-account lockout with exponential backoff (survives IP rotation) | `services/rate-limit.ts` |
 | Request floods | Per-IP sliding-window rate limit | `services/rate-limit.ts` |
-| Authorization-code interception | PKCE S256 — a stolen code is useless without the verifier | `oauth/pkce.ts` |
+| Authorization-code interception | PKCE S256 - a stolen code is useless without the verifier | `oauth/pkce.ts` |
 | OAuth CSRF | Single-use `state`, generated server-side, consumed on callback | `oauth/client.ts` |
 | Phishing a session after reset | A password reset revokes every session | `services/auth.ts` |
 | Shared-proxy caching of tokens | `Cache-Control: no-store` on every auth response | `http/server.ts` |
@@ -41,13 +41,13 @@ What an attacker is assumed to be able to do, and what stops them.
   tokens, memory-only for access tokens.)
 - **Denial of service.** The rate limiter is per-process and in-memory; a distributed flood
   needs infrastructure-layer defense.
-- **SIM-swap / email account takeover** — password reset is only as strong as the mailbox.
+- **SIM-swap / email account takeover** - password reset is only as strong as the mailbox.
 
 ## The interesting mechanisms
 
 ### Refresh token rotation with reuse detection
 
-The problem: access tokens are stateless, so they cannot be revoked — hence they are short
+The problem: access tokens are stateless, so they cannot be revoked - hence they are short
 lived (15 min) and a long-lived refresh token exists to mint new ones. But that makes the
 refresh token the crown jewel. If it's stolen, the attacker has an indefinite session.
 
@@ -67,14 +67,14 @@ We cannot distinguish the attacker from the victim, and we don't need to: revoki
 family logs out both. The victim re-authenticates (mild friction); the attacker gets
 nothing and the theft is now *observable*, which a silent stolen token never is.
 
-This is why refresh tokens are stored server-side at all — hashed, so a database leak yields
+This is why refresh tokens are stored server-side at all - hashed, so a database leak yields
 nothing usable.
 
 ### JWT: the algorithm-confusion trap
 
 The single most exploited JWT flaw is trusting `header.alg`. Two variants:
 
-1. `{"alg":"none"}` with an empty signature — naive verifiers accept it.
+1. `{"alg":"none"}` with an empty signature - naive verifiers accept it.
 2. An RS256-verifying server handed an **HS256** token signed with the *public key* as the
    HMAC secret. The public key isn't secret, so the attacker can sign arbitrary claims.
 
@@ -110,14 +110,14 @@ provider: SHA256(verifier) == stored challenge ?
 ```
 
 An interceptor who steals the code never saw the verifier, so redemption fails. We implement
-**S256 only** — the `plain` method offers no protection against an attacker who can see the
+**S256 only** - the `plain` method offers no protection against an attacker who can see the
 initial request. The mock provider performs the real server-side check, so the tests
 exercise PKCE rather than merely asserting we sent the parameters.
 
 ## Design decisions
 
 - **scrypt over PBKDF2 or Argon2id.** Argon2id is the modern first choice but requires a
-  native dependency, which would defeat the project. PBKDF2 is only CPU-hard — cheap to
+  native dependency, which would defeat the project. PBKDF2 is only CPU-hard - cheap to
   parallelize on GPUs. scrypt is memory-hard *and* in the standard library.
 - **Fast hashing (SHA-256) for opaque tokens.** Slow KDFs compensate for low-entropy human
   passwords. A 256-bit random token has no entropy problem, so a slow hash would add latency
@@ -128,18 +128,18 @@ exercise PKCE rather than merely asserting we sent the parameters.
 - **Sliding-window rate limiting** rather than fixed-window: a fixed window lets ~2× the
   limit through around the reset boundary.
 - **Registration does reveal whether an email is taken.** This is a genuine, accepted
-  tradeoff — the alternative (always claim success, send a "someone tried to register"
+  tradeoff - the alternative (always claim success, send a "someone tried to register"
   email) is better practice but requires a mail transport this project doesn't have. Login
   and password-reset, where enumeration matters most, are both non-revealing.
 - **Injectable clocks everywhere.** Every time-dependent behavior (expiry, lockout backoff,
-  TOTP windows, OAuth flow TTL) is tested by advancing a fake clock — no `setTimeout`, no
+  TOTP windows, OAuth flow TTL) is tested by advancing a fake clock - no `setTimeout`, no
   flaky sleeps.
 
 ## What I skipped, and why
 
-- ⬜ **WebAuthn / passkeys** — the correct modern answer to phishing, but a large protocol
+- ⬜ **WebAuthn / passkeys** - the correct modern answer to phishing, but a large protocol
   (CTAP2, attestation, COSE key parsing) that would dwarf the rest of this project.
-- ⬜ **Full OIDC** (`id_token` validation, discovery, JWKS rotation) — we do OAuth 2.0 as a
+- ⬜ **Full OIDC** (`id_token` validation, discovery, JWKS rotation) - we do OAuth 2.0 as a
   client; OIDC is a further layer.
 - ⬜ **A real mail transport.** Verification and reset tokens are returned in the API
   response so the flows are demonstrable. A production build sends them by email and returns

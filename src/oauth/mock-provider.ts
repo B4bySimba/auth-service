@@ -71,7 +71,7 @@ export class MockOAuthProvider {
 
     const issued = this.codes.get(code);
     if (!issued) return json({ error: "invalid_grant" }, 400);
-    // Authorization codes are single-use — replay must fail.
+    // Authorization codes are single-use - replay must fail.
     if (issued.redeemed) return json({ error: "invalid_grant" }, 400);
     if (params.get("client_id") !== this.config.clientId) return json({ error: "invalid_client" }, 401);
 

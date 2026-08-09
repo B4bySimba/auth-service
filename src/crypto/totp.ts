@@ -52,7 +52,7 @@ export function hotp(
   return (binary % 10 ** digits).toString().padStart(digits, "0");
 }
 
-/** Counter for a given time — exposed so tests can pin it. */
+/** Counter for a given time - exposed so tests can pin it. */
 export function counterFor(timeSeconds: number, period: number, t0: number): bigint {
   return BigInt(Math.floor((timeSeconds - t0) / period));
 }
@@ -90,7 +90,7 @@ export function verifyTotp(
   return false;
 }
 
-// --- Base32 (RFC 4648) — the encoding authenticator apps expect for secrets -------------
+// --- Base32 (RFC 4648) - the encoding authenticator apps expect for secrets -------------
 
 const B32_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 

@@ -2,7 +2,7 @@
  * Opaque secret tokens (refresh tokens, email-verification links, password-reset links).
  *
  * The rule these all follow: **generate with a CSPRNG, hand the plaintext to the user once,
- * and store only a hash.** A database leak then yields nothing usable — the same reasoning
+ * and store only a hash.** A database leak then yields nothing usable - the same reasoning
  * as password hashing, except these secrets are already high-entropy, so a fast hash
  * (SHA-256) is correct. Slow KDFs exist to compensate for low-entropy human passwords;
  * using one here would only add latency.

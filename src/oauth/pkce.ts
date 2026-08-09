@@ -1,5 +1,5 @@
 /**
- * PKCE — Proof Key for Code Exchange (RFC 7636).
+ * PKCE - Proof Key for Code Exchange (RFC 7636).
  *
  * The problem it solves: in the plain Authorization Code flow, anything that intercepts the
  * redirect (a malicious app registered for the same URL scheme, a proxy, browser history)
@@ -12,7 +12,7 @@
  *   4. Server checks SHA256(verifier) === the challenge it stored.
  *
  * A stolen code is useless without the verifier, which never traveled over the network in a
- * interceptable position. We implement S256 only — the `plain` method offers no protection
+ * interceptable position. We implement S256 only - the `plain` method offers no protection
  * against an interceptor who can also see the initial request.
  */
 
@@ -25,7 +25,7 @@ export interface PkcePair {
   method: "S256";
 }
 
-/** RFC 7636 requires a verifier of 43–128 unreserved characters; 32 random bytes gives 43. */
+/** RFC 7636 requires a verifier of 43-128 unreserved characters; 32 random bytes gives 43. */
 export function createPkcePair(): PkcePair {
   const verifier = encodeBase64Url(randomBytes(32));
   return { verifier, challenge: challengeFor(verifier), method: "S256" };

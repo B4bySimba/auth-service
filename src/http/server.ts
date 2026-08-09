@@ -1,6 +1,6 @@
 /**
  * HTTP surface for the auth service, on node:http (project 02's framework is deliberately
- * NOT imported — each project stands alone).
+ * NOT imported - each project stands alone).
  *
  * Endpoint-level protections:
  *  - Every auth endpoint is rate limited by client IP (on top of per-account lockout).
@@ -26,7 +26,7 @@ export interface App {
 }
 
 export function createApp(service: AuthService, config: Config, log: Logger): App {
-  // Default 20 auth attempts per IP per 15 minutes — generous for humans, hostile to scripts.
+  // Default 20 auth attempts per IP per 15 minutes - generous for humans, hostile to scripts.
   const limiter = new RateLimiter(config.rateLimitMax, config.rateLimitWindowMs);
   const oauth = config.github
     ? new OAuthClient(githubProvider(config.github))

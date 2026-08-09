@@ -35,7 +35,7 @@ test("identical passwords produce different hashes (per-user salt)", async () =>
 });
 
 test("unicode passwords are normalized so equivalent forms match", async () => {
-  // "é" as one codepoint vs "e" + combining accent — visually identical.
+  // "é" as one codepoint vs "e" + combining accent - visually identical.
   const composed = "passwordé-long-enough";
   const decomposed = "passwordé-long-enough";
   const hash = await hashPassword(composed, FAST);

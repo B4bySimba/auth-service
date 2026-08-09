@@ -6,13 +6,13 @@
  *     base64url(header) . base64url(payload) . base64url(signature)
  *     └──────────── signing input ─────────┘
  *
- * The signature covers the *encoded* header and payload — which is why verification must
+ * The signature covers the *encoded* header and payload - which is why verification must
  * re-derive the signing input from the raw segments rather than re-serializing the decoded
  * objects (JSON key order would differ and the signature would not match).
  *
  * Supported algorithms:
- *   HS256 — HMAC-SHA256 with a shared secret (symmetric)
- *   RS256 — RSASSA-PKCS1-v1_5 + SHA-256 with an RSA key pair (asymmetric)
+ *   HS256 - HMAC-SHA256 with a shared secret (symmetric)
+ *   RS256 - RSASSA-PKCS1-v1_5 + SHA-256 with an RSA key pair (asymmetric)
  *
  * Security decisions baked in here:
  *   - The caller states the expected algorithm; we never trust `header.alg` to select the
@@ -120,7 +120,7 @@ export function verify(token: string, options: VerifyOptions): JwtClaims {
   return claims;
 }
 
-/** Read the payload WITHOUT verifying. Only for logging/debugging — never for decisions. */
+/** Read the payload WITHOUT verifying. Only for logging/debugging - never for decisions. */
 export function decodeUnsafe(token: string): { header: JwtHeader; claims: JwtClaims } {
   const parts = token.split(".");
   if (parts.length !== 3) throw new TokenError("Malformed token: expected 3 segments");

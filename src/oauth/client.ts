@@ -10,7 +10,7 @@
  *   provider redirects back ─► /callback?code=...&state=...
  *
  *   complete() ─► 1. look up the pending flow BY STATE; unknown/expired state ⇒ reject
- *                    (this is the CSRF check — an attacker cannot forge a state we issued)
+ *                    (this is the CSRF check - an attacker cannot forge a state we issued)
  *                 2. POST code + code_verifier to the token endpoint
  *                 3. GET the user profile with the access token
  *

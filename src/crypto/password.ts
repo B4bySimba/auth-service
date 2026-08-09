@@ -4,10 +4,10 @@
  * scrypt is memory-hard: unlike PBKDF2, raising N raises the *memory* an attacker needs per
  * guess, which is what defeats GPU/ASIC cracking rigs. Argon2id would be the modern first
  * choice but is not in the Node standard library, and pulling a native dependency would
- * defeat the purpose of this project — scrypt is the strongest stdlib-only option.
+ * defeat the purpose of this project - scrypt is the strongest stdlib-only option.
  *
  * Stored format (self-describing, so cost parameters can be raised later without breaking
- * existing hashes — see `needsRehash`):
+ * existing hashes - see `needsRehash`):
  *
  *     scrypt$N$r$p$<salt-base64>$<hash-base64>
  *
@@ -26,7 +26,7 @@ const scrypt = promisify(scryptCb) as (
 ) => Promise<Buffer>;
 
 export interface ScryptParams {
-  N: number; // CPU/memory cost — must be a power of 2
+  N: number; // CPU/memory cost - must be a power of 2
   r: number; // block size
   p: number; // parallelization
 }
@@ -82,7 +82,7 @@ export async function verifyPassword(password: string, stored: string): Promise<
   return timingSafeEqual(derived, parsed.hash);
 }
 
-/** True when a stored hash used weaker parameters than we now require — rehash on next login. */
+/** True when a stored hash used weaker parameters than we now require - rehash on next login. */
 export function needsRehash(stored: string, params: ScryptParams = DEFAULT_PARAMS): boolean {
   const parsed = parseStored(stored);
   if (!parsed) return true;

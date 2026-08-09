@@ -48,7 +48,7 @@ export const DEFAULT_AUTH_CONFIG: AuthConfig = {
   jwtSecret: "dev-only-insecure-secret-change-me",
   issuer: "auth-service",
   audience: "auth-service-clients",
-  accessTokenTtlSeconds: 900, // 15 minutes — short, because it cannot be revoked
+  accessTokenTtlSeconds: 900, // 15 minutes - short, because it cannot be revoked
   refreshTokenTtlSeconds: 60 * 60 * 24 * 30, // 30 days
   oneTimeTokenTtlSeconds: 60 * 60, // 1 hour
 };
@@ -300,7 +300,7 @@ export class AuthService {
 
   /**
    * Begin a password reset. Returns the token when the account exists, and `undefined`
-   * otherwise — callers must send mail either way and respond identically, so this endpoint
+   * otherwise - callers must send mail either way and respond identically, so this endpoint
    * cannot be used to enumerate accounts.
    */
   async requestPasswordReset(email: string): Promise<string | undefined> {
@@ -309,7 +309,7 @@ export class AuthService {
     return this.issueOneTimeToken(user.id, "password_reset");
   }
 
-  /** Complete a reset. Revokes every session — a reset implies possible compromise. */
+  /** Complete a reset. Revokes every session - a reset implies possible compromise. */
   async resetPassword(token: string, newPassword: string): Promise<void> {
     const problems = validatePasswordStrength(newPassword);
     if (problems.length > 0) {

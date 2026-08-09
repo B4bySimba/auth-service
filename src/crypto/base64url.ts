@@ -1,5 +1,5 @@
 /**
- * base64url (RFC 4648 §5) — base64 with a URL-safe alphabet and no padding. This is the
+ * base64url (RFC 4648 §5) - base64 with a URL-safe alphabet and no padding. This is the
  * encoding JWT uses for every segment, so getting it exactly right (especially *rejecting*
  * malformed input rather than silently coercing) matters for token verification.
  */

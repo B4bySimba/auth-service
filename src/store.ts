@@ -1,5 +1,5 @@
 /**
- * In-memory persistence. Every secret that lands here is already hashed by the caller —
+ * In-memory persistence. Every secret that lands here is already hashed by the caller -
  * the store never sees a plaintext password, refresh token, or reset token.
  *
  * Interfaces first, implementation second: swapping in SQLite/Postgres means implementing
@@ -62,7 +62,7 @@ export interface AuthStore {
   findRefreshToken(tokenHash: string): Promise<RefreshToken | undefined>;
   updateRefreshToken(token: RefreshToken): Promise<void>;
   listRefreshTokensByUser(userId: string): Promise<RefreshToken[]>;
-  /** Revoke every token in a family — the reuse-detection hammer. */
+  /** Revoke every token in a family - the reuse-detection hammer. */
   revokeFamily(familyId: string, at: number): Promise<number>;
   revokeAllForUser(userId: string, at: number): Promise<number>;
 

@@ -1,9 +1,9 @@
 /**
  * Two related defenses, deliberately kept separate:
  *
- *  - RateLimiter — a sliding-window counter keyed by IP (or any key). Blunt protection
+ *  - RateLimiter - a sliding-window counter keyed by IP (or any key). Blunt protection
  *    against request floods against an endpoint.
- *  - LockoutTracker — per-ACCOUNT failed-login tracking with exponential backoff. This is
+ *  - LockoutTracker - per-ACCOUNT failed-login tracking with exponential backoff. This is
  *    what stops credential stuffing against one user, which IP limits miss entirely because
  *    an attacker rotates IPs.
  *

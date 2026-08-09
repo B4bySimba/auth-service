@@ -2,7 +2,7 @@
  * Tiny structured logger (JSON lines to stderr), level from LOG_LEVEL.
  *
  * Auth-specific rule: this logger is never given a password, token, or secret. Call sites
- * log identifiers (user id, token *family*) and outcomes, never the credentials themselves —
+ * log identifiers (user id, token *family*) and outcomes, never the credentials themselves -
  * logs are the most commonly over-shared artifact in an incident.
  */
 
